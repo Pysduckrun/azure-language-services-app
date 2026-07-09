@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Azure AI Language Services — Interactive Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="board-header">
+    <div class="board-inner">
+      <span class="eyebrow">Azure AI Language · Full-Stack Python Flask Studio</span>
+      <h1 class="typewriter-title">Azure AI Analyser</h1>
+      <span class="chalk-note">write a letter &mdash; watch our AI scan, redact &amp; grade it</span>
+
+      <div class="steps-bar">
+        <div id="stepPill1" class="step-pill active">
+          <span class="step-num">1</span> Enter Text &amp; Select Action
+        </div>
+        <div id="stepPill2" class="step-pill">
+          <span class="step-num">2</span> AI Laser Scanning
+        </div>
+        <div id="stepPill3" class="step-pill">
+          <span class="step-num">3</span> Official AI Report
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="deskStage" class="desk-stage state-open">
+    
+    <!-- ENVELOPE & LETTER CONTAINER -->
+    <div id="envelopeWrapper" class="envelope-wrapper">
+      <div class="envelope-body">
+        
+        <!-- Foldable Top Flap -->
+        <div class="envelope-flap"></div>
+
+        <!-- Lined Letter Sheet -->
+        <div class="letter-sheet">
+          <div class="letter-header">
+            <span>MEMORANDUM TO: <strong>AZURE AI LANGUAGE ENGINE</strong></span>
+            <span id="memoDate">DATE: TODAY</span>
+          </div>
+
+          <div class="letter-textarea-wrapper">
+            <textarea id="reviewInput" rows="6" placeholder="Paste or type any article, customer review, or text with personal information here... e.g. &ldquo;Bonjour tout le monde! My name is John and my phone number is 9876543210. I love the battery life on this new laptop, but the camera app crashes constantly!&rdquo;"></textarea>
+          </div>
+
+          <div class="action-bar-label">CHOOSE AN AZURE AI OPERATION &amp; SEAL LETTER:</div>
+          <div class="action-buttons-grid">
+            <button id="btnDetectLang" class="action-btn">
+              <span>🌐 Detect Language</span>
+            </button>
+            <button id="btnRedactPii" class="action-btn">
+              <span>🔒 Redact PII</span>
+            </button>
+            <button id="btnSummarize" class="action-btn">
+              <span>📝 Summarize</span>
+            </button>
+            <button id="btnAnalyzeReview" class="action-btn primary-wax">
+              <span>⭐ Grade Review</span>
+            </button>
+          </div>
+
+          <div class="letter-footer">
+            <span id="charCount" class="char-counter">0 / 5,000 characters</span>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--ink-soft);">Connected via Fetch API to Flask</span>
+          </div>
+          <div id="errorBox" class="error-box"></div>
+        </div>
+
+        <!-- Front Envelope Pocket -->
+        <div class="envelope-pocket">
+          <!-- Laser Scan Line -->
+          <div class="laser-scanner"></div>
+        </div>
+
+        <!-- Dropping Wax Seal -->
+        <div class="wax-seal-badge">
+          <div id="waxSealInner" class="wax-seal-inner">AI</div>
+        </div>
+
+        <!-- Scanning Telemetry Status -->
+        <div id="telemetryOverlay" class="telemetry-overlay">
+          > [ SCANNING ENVELOPE CONTENTS... ]
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RESULTS REPORT CARD -->
+    <section id="resultsSheet" class="results-sheet">
+      
+      <!-- Left Rail: Stamp Badge -->
+      <aside class="margin-rail">
+        <div style="width: 100%;">
+          <div id="stampBadge" class="stamp-badge">PROCESSED</div>
+        </div>
+        <div style="text-align: center; font-family: var(--mono); font-size: 11px; color: var(--ink-soft);">
+          AZURE COGNITIVE SERVICES
+        </div>
+      </aside>
+
+      <!-- Right Rail: Output Box & Entities -->
+      <div>
+        <p id="outputLabel" class="section-label">Processed Output</p>
+        <div id="outputBox" class="output-box"></div>
+
+        <div id="entitiesBlock" class="entities-block" style="display: none;">
+          <p class="section-label">Extracted Entities &amp; Classifications</p>
+          <div id="entityList" class="entity-list"></div>
+        </div>
+
+        <div class="reset-action">
+          <button id="resetBtn" class="reset-button">
+            <span>↻ PROCESS ANOTHER TEXT</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>Built with Python Flask &middot; Azure AI Language SDK &middot; Secure Environment Variables (.env)</span>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
