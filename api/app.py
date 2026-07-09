@@ -24,6 +24,8 @@ def index():
     """Serve the main frontend HTML file."""
     return send_from_directory(src_folder, "index.html")
 
+# Support both /api/... (Azure Static Web Apps convention) and direct /... routes
+@app.route("/api/detect-language", methods=["POST"])
 @app.route("/detect-language", methods=["POST"])
 def detect_language():
     """
@@ -43,6 +45,7 @@ def detect_language():
         logger.error(f"Error in /detect-language: {e}")
         return jsonify({"error": str(e)}), 500
 
+@app.route("/api/redact-pii", methods=["POST"])
 @app.route("/redact-pii", methods=["POST"])
 def redact_pii():
     """
@@ -62,6 +65,7 @@ def redact_pii():
         logger.error(f"Error in /redact-pii: {e}")
         return jsonify({"error": str(e)}), 500
 
+@app.route("/api/summarize", methods=["POST"])
 @app.route("/summarize", methods=["POST"])
 def summarize():
     """

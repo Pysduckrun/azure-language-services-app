@@ -152,11 +152,25 @@ document.addEventListener('DOMContentLoaded', () => {
     let responseData = null;
 
     try {
-      const fetchPromise = fetch(`/${endpoint}`, {
+      // Try /api/${endpoint} first (Azure Static Web Apps & Azure Functions convention)
+      let fetchPromise = fetch(`/api/${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text })
       }).then(async res => {
+        // If /api/... returns 404 or 405 (e.g. running directly on basic local Flask without prefix), fallback to /${endpoint}
+        if (res.status === 404 || res.status === 405) {
+          const fallbackRes = await fetch(`/${endpoint}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text })
+          });
+          if (!fallbackRes.ok) {
+            const errBody = await fallbackRes.json().catch(() => ({}));
+            throw new Error(errBody.error || `Server responded with status ${fallbackRes.status}`);
+          }
+          return fallbackRes.json();
+        }
         if (!res.ok) {
           const errBody = await res.json().catch(() => ({}));
           throw new Error(errBody.error || `Server responded with status ${res.status}`);

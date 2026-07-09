@@ -15,7 +15,12 @@ class AzureLanguageService:
 
     def __init__(self):
         # Support both AZURE_LANGUAGE_* and LANGUAGE_* variable names
-        self.endpoint = (os.environ.get("AZURE_LANGUAGE_ENDPOINT") or os.environ.get("LANGUAGE_ENDPOINT") or "").rstrip("/")
+        raw_endpoint = (os.environ.get("AZURE_LANGUAGE_ENDPOINT") or os.environ.get("LANGUAGE_ENDPOINT") or "").rstrip("/")
+        # Automatically clean up extra trailing paths if copied from Azure Portal or SDK samples
+        for suffix in ["/language/:analyze-text", "/language/analyze-text", "/text/analytics/v3.0", "/language"]:
+            if raw_endpoint.endswith(suffix):
+                raw_endpoint = raw_endpoint[:-len(suffix)]
+        self.endpoint = raw_endpoint.rstrip("/")
         self.api_key = os.environ.get("AZURE_LANGUAGE_KEY") or os.environ.get("LANGUAGE_KEY") or ""
         self.api_version = "2023-04-01"
 
